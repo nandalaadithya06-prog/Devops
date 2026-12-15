@@ -1,20 +1,34 @@
-import java.util.Scanner;
 
-public class addition{
+public class addition {
+
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        if (args.length < 2) {
+            System.out.println("Please provide two numbers!");
+            System.exit(1);
+        }
 
-        System.out.print("Enter a value: ");
-        int a = sc.nextInt();
+        try {
 
-        System.out.print("Enter b value: ");
-        int b = sc.nextInt();
+            int a = Integer.parseInt(args[0]);
+            int b = Integer.parseInt(args[1]);
 
-        int c = a + b;
+            int sum = a + b;
 
-        System.out.println("Addition of a and b = " + c);
+            System.out.println("--------------------------");
+            System.out.println("     ADDITION PROGRAM");
+            System.out.println("--------------------------");
 
-        sc.close();
+            System.out.println("First number  : " + a);
+            System.out.println("Second number : " + b);
+            System.out.println("--------------------------");
+            System.out.println("Addition      : " + sum);
+            System.out.println("--------------------------");
+
+        } catch (NumberFormatException e) {
+
+            System.out.println("Please enter valid integer values!");
+            System.exit(1);
+        }
     }
 }
