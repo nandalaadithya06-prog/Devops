@@ -10,45 +10,34 @@
     <version>1.0</version>
 
     <build>
-
         <sourceDirectory>${project.basedir}</sourceDirectory>
 
         <plugins>
-
-            <!-- Maven Compiler Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-
                 <configuration>
                     <includes>
-                        <include>Addition.java</include>
+                        <include>addition.java</include>
                     </includes>
                     <source>17</source>
                     <target>17</target>
                 </configuration>
             </plugin>
 
-            <!-- Maven Exec Plugin -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
-
                 <configuration>
-                    <mainClass>Addition</mainClass>
-
+                    <mainClass>addition</mainClass>
                     <arguments>
                         <argument>${num1}</argument>
                         <argument>${num2}</argument>
                     </arguments>
-
                 </configuration>
             </plugin>
-
         </plugins>
-
     </build>
-
 </project>
